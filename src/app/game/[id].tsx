@@ -31,7 +31,13 @@ export default function GameScreen() {
     }
     const currentPlayerSignup = allSignups.find((s) => (
         s.gameId === game.id && s.playerId === currentPlayerId && s.status !== "dropped"
-    ))
+    ));
+    const handleDrop = () => {
+        const updatedSignups: Signup[] = allSignups.map((s) =>
+            s.id === currentPlayerSignup?.id ? {...s, status: "dropped"} : s
+        );
+        setAllSignups(updatedSignups);
+    }
     return (
         <View>
             <Text>{game.location}</Text>
@@ -54,7 +60,7 @@ export default function GameScreen() {
                     </Text>
                 ))
             }
-            {currentPlayerSignup === undefined && <Button title="Sign up" onPress={handleSignup} />}
+            {currentPlayerSignup === undefined ? <Button title="Sign up" onPress={handleSignup} /> : <Button title="Drop" onPress={handleDrop} />}
         </View>
     )
 }
