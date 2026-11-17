@@ -33,9 +33,15 @@ export default function GameScreen() {
         s.gameId === game.id && s.playerId === currentPlayerId && s.status !== "dropped"
     ));
     const handleDrop = () => {
-        const updatedSignups: Signup[] = allSignups.map((s) =>
-            s.id === currentPlayerSignup?.id ? {...s, status: "dropped"} : s
-        );
+        const idToPromote =
+            (currentPlayerSignup?.status === "confirmed" && waitlistedSignups.length > 0)
+                ? waitlistedSignups[0].id
+                : undefined;
+        const updatedSignups: Signup[] = allSignups.map((s): Signup =>
+            s.id === currentPlayerSignup?.id ? { ...s, status: "dropped" } : s
+        ).map((s) =>
+            s.id === signupToPromote ? { ...s, status: "confirmed" } : s
+        )
         setAllSignups(updatedSignups);
     }
     return (
