@@ -31,3 +31,13 @@ One entry per session: what I built, what I learned, what's next.
 - Insight: state resets when you leave the screen, which is why we need a database.
 - Next: Drop button ({ ...s, status: "dropped" }) and auto-promoting the first waitlisted player.
 
+## 2026-11-17 — Milestone 1: drop + auto-promotion
+- Built: Drop button (Sign up / Drop ternary) and auto-promotion of the first waitlisted player when a confirmed player drops.
+- Learned: change one item with .map + { ...s, status: "dropped" }; .map already returns a new array (no extra spread); set state ONCE with the final array, because the setter doesn't update the value immediately; arr[0] can be undefined; type a mid-chain map with (s): Signup =>; test by temporarily switching currentPlayerId.
+- Next: fake leagues data → finish Milestone 1.
+
+## 2026-12-09 — Back after a break: housekeeping
+- Fixed: commit 2def1bf had a half-finished rename (idToPromote) that would crash Drop; committed the fix.
+- Learned: run `npx tsc --noEmit` before every commit; check `git status` before `commit -am`.
+- Next: League type + fake leagues on the Leagues tab, then Milestone 2.
+
