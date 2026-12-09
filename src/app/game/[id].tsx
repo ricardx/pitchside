@@ -40,7 +40,7 @@ export default function GameScreen() {
         const updatedSignups: Signup[] = allSignups.map((s): Signup =>
             s.id === currentPlayerSignup?.id ? { ...s, status: "dropped" } : s
         ).map((s) =>
-            s.id === signupToPromote ? { ...s, status: "confirmed" } : s
+            s.id === idToPromote ? { ...s, status: "confirmed" } : s
         )
         setAllSignups(updatedSignups);
     }
