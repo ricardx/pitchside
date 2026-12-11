@@ -250,7 +250,7 @@ Each milestone should take about a week of short sessions. Each ends with someth
 ## 10. Current status
 - **Milestone:** 2 — Accounts & leagues with Supabase (not started). Milestones 0 and 1 done.
 - **Last session:** 2026-12-11. Finished Milestone 1: `League` type + fake `leagues` (l1 "WNS", l2 "Patch Fridays") in fakeData; Leagues tab lists league names with `.map()` + `key`.
-- **Next step:** (1) Finish the race-condition question (Ricardo was given a step-by-step timeline as hint 2). (2) Milestone 2 kickoff: explain backend/database/auth and anon vs service role keys; Claude sets up the Supabase project, `@supabase/supabase-js`, and `.env`; then design profiles/leagues/league_members together before any SQL.
+- **Next step:** (1) Race condition explained (atomic check+save in a DB function); Ricardo still owes a one-sentence explain-back: why doesn't checking the DB before saving help? (2) Milestone 2 kickoff: explain backend/database/auth and anon vs service role keys; Claude sets up the Supabase project, `@supabase/supabase-js`, and `.env`; then design profiles/leagues/league_members together before any SQL.
 - **Weak spots to revisit:** dollars→cents ($7.50 = 750); hooks only inside components and before early returns; naming variables for what they hold; `==`/`!=` slipping back in; commit after every working step and run `npx tsc --noEmit` before committing; commit messages should describe app behaviour; answer "why", not just "what", on quick checks.
 
 (Update this at the end of every session.)
