@@ -187,11 +187,11 @@ Each milestone should take about a week of short sessions. Each ends with someth
 **I'll learn:** how an Expo project is organized, running an app on my phone, git basics.
 
 ### Milestone 1 — Screens with fake data (no backend)
-- [ ] Tab/stack navigation: Leagues, Game list, Game detail, Profile
-- [ ] Fake data file (leagues, games, players)
-- [ ] Game list showing game cards; tapping opens game detail
-- [ ] Game detail shows confirmed list + waitlist, spots left
-- [ ] Sign up / drop buttons that change **local state** (useState) following the signup rules
+- [x] Tab/stack navigation: Leagues, Game list, Game detail, Profile
+- [x] Fake data file (leagues, games, players)
+- [x] Game list showing game cards; tapping opens game detail
+- [x] Game detail shows confirmed list + waitlist, spots left
+- [x] Sign up / drop buttons that change **local state** (useState) following the signup rules
 **I'll learn:** components, props, state, lists, navigation, React Native layout (flexbox).
 
 ### Milestone 2 — Accounts & leagues (Supabase)
@@ -248,9 +248,9 @@ Each milestone should take about a week of short sessions. Each ends with someth
 ---
 
 ## 10. Current status
-- **Milestone:** 1 — Screens with fake data (almost done). Milestone 0 done.
-- **Last session:** 2026-11-17 (then a ~3-week break). Drop + auto-promotion done in `src/app/game/[id].tsx`: `handleDrop` builds the array once (`.map((s): Signup => ...)` drop, then `.map` promote `idToPromote`) and calls `setAllSignups` once; promotes first waitlisted only if the dropper was confirmed and waitlist is non-empty. Button is a ternary Sign up / Drop. 2026-12-09: half-done rename from 2def1bf fixed in b41ee55; devlog caught up; everything pushed.
-- **Next step:** (1) Unanswered understanding check: two players tap Sign up for the last spot at the same time — what happens? (→ race condition, why Milestone 3 uses a DB function). (2) Last Milestone 1 item: `League` type + fake `leagues` in fakeData, show league names on the Leagues tab. Then tick Milestone 1 and start Milestone 2 (Supabase).
+- **Milestone:** 2 — Accounts & leagues with Supabase (not started). Milestones 0 and 1 done.
+- **Last session:** 2026-12-11. Finished Milestone 1: `League` type + fake `leagues` (l1 "WNS", l2 "Patch Fridays") in fakeData; Leagues tab lists league names with `.map()` + `key`.
+- **Next step:** (1) Finish the race-condition question (Ricardo was given a step-by-step timeline as hint 2). (2) Milestone 2 kickoff: explain backend/database/auth and anon vs service role keys; Claude sets up the Supabase project, `@supabase/supabase-js`, and `.env`; then design profiles/leagues/league_members together before any SQL.
 - **Weak spots to revisit:** dollars→cents ($7.50 = 750); hooks only inside components and before early returns; naming variables for what they hold; `==`/`!=` slipping back in; commit after every working step and run `npx tsc --noEmit` before committing; commit messages should describe app behaviour; answer "why", not just "what", on quick checks.
 
 (Update this at the end of every session.)

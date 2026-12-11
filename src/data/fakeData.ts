@@ -19,6 +19,12 @@ export type Signup = {
     status: "confirmed" | "waitlisted" | "dropped";
     createdAt: string;
 };
+export type League = {
+    id: string;
+    name: string;
+    adminId: string;
+    inviteCode: string;
+}
 
 export const games: Game[] = [
     {id: "g1", leagueId: "l1", startsAt: "2026-11-03T20:00:00Z", location: "North Turf", playersPerTeam: 11, price: 0, status: "completed"},
@@ -42,5 +48,9 @@ export const signups: Signup[] = [
     {id: "s5", gameId: "g2", playerId: "p5", status: "waitlisted", createdAt: "2026-11-07T12:05:00Z"},
     {id: "s6", gameId: "g2", playerId: "p6", status: "waitlisted", createdAt: "2026-11-07T12:06:00Z"}
 ];
+export const leagues: League[] = [
+    {id: "l1", name: "WNS", adminId: "p4", inviteCode: "000000"},
+    {id: "l2", name: "Patch Fridays", adminId: "p3", inviteCode: "1a2b3c"}
+]
 
 export const currentPlayerId = "p7";
