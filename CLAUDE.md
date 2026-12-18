@@ -195,7 +195,7 @@ Each milestone should take about a week of short sessions. Each ends with someth
 **I'll learn:** components, props, state, lists, navigation, React Native layout (flexbox).
 
 ### Milestone 2 — Accounts & leagues (Supabase)
-- [ ] Supabase project + connect app; `.env` setup
+- [x] Supabase project + connect app; `.env` setup
 - [ ] Sign up / log in / log out; profile with name + position
 - [ ] Create league (admin), invite code, join league with code
 - [ ] Tables: profiles, leagues, league_members + RLS policies
@@ -248,9 +248,9 @@ Each milestone should take about a week of short sessions. Each ends with someth
 ---
 
 ## 10. Current status
-- **Milestone:** 2 — Accounts & leagues with Supabase (not started). Milestones 0 and 1 done.
-- **Last session:** 2026-12-11. Finished Milestone 1: `League` type + fake `leagues` (l1 "WNS", l2 "Patch Fridays") in fakeData; Leagues tab lists league names with `.map()` + `key`.
-- **Next step:** (1) Race condition explained (atomic check+save in a DB function); Ricardo still owes a one-sentence explain-back: why doesn't checking the DB before saving help? (2) Milestone 2 kickoff: explain backend/database/auth and anon vs service role keys; Claude sets up the Supabase project, `@supabase/supabase-js`, and `.env`; then design profiles/leagues/league_members together before any SQL.
-- **Weak spots to revisit:** dollars→cents ($7.50 = 750); hooks only inside components and before early returns; naming variables for what they hold; `==`/`!=` slipping back in; commit after every working step and run `npx tsc --noEmit` before committing; commit messages should describe app behaviour; answer "why", not just "what", on quick checks.
+- **Milestone:** 2 — Accounts & leagues with Supabase (in progress). Milestones 0 and 1 done.
+- **Last session:** 2026-12-17. Taught backend/database/auth/session and publishable vs secret keys + RLS. Ricardo created the Supabase project (East US). Installed `@supabase/supabase-js`, `react-native-url-polyfill`, `expo-sqlite` (session storage via `expo-sqlite/localStorage/install`); client in `src/lib/supabase.ts`; `.env` uses `EXPO_PUBLIC_SUPABASE_URL` + `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (Supabase's Connect snippet names it `..._KEY` — paste values only). Connection verified (auth health HTTP 200). Supabase deprecates legacy anon/service_role keys early 2027; we use publishable/secret.
+- **Next step:** (1) If not done: commit the Supabase setup (package.json, app.json, src/lib/). (2) Unanswered check: why must profiles.id equal the auth user id? (3) Design `profiles` table + RLS together, then Claude writes the SQL. (4) Sign up / log in screens (Ricardo writes). Then leagues.
+- **Weak spots to revisit:** race condition reasoning (gap between check and save — atomicity) still shaky; dollars→cents ($7.50 = 750); hooks only inside components and before early returns; naming variables for what they hold; `==`/`!=` slipping back in; commit after every working step and run `npx tsc --noEmit` before committing; commit messages should describe app behaviour; answer "why", not just "what".
 
 (Update this at the end of every session.)

@@ -50,3 +50,10 @@ One entry per session: what I built, what I learned, what's next.
 - Built: League type + fake leagues, listed on the Leagues tab. Milestone 1 done: navigation, game list/detail, waitlist, sign up/drop with all signup rules, all on fake data.
 - Learned: a race condition — two phones can both see "1 spot left" and both confirm, because checking and saving are separate steps. The fix is making check + save ATOMIC inside the database (a SQL function), not in app code.
 - Next: Milestone 2 — what a backend/database/auth is, Supabase setup, designing profiles/leagues/league_members.
+
+## 2026-12-17 — Milestone 2: connected to Supabase
+- Built: created the Supabase project; app now has a Supabase client (src/lib/supabase.ts) reading the URL + publishable key from .env (git-ignored). Connection verified.
+- Learned: frontend vs backend; tables/rows/columns = my types/objects/fields; auth gives the phone a session "ticket"; the publishable key is public, so RLS rules in the database decide what each user can do; the secret key must never ship.
+- Debugging: "Invalid API key" hid two problems (wrong variable name + a bad first copy of the key). Fix one thing, retest, repeat.
+- Next: design the profiles table + RLS, then sign up / log in screens.
+
